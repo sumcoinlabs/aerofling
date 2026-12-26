@@ -160,11 +160,12 @@ export class Overlay {
       <div id="age-modal" class="modal">
         <div class="panel">
           <h1>${GAME_TITLE}</h1>
-          <p>Please choose an age group so test ads can use the right mode.</p>
-          <div class="row">
-            <button data-age="under13" data-testid="age-under13">Under 13</button>
-            <button data-age="13plus" data-testid="age-13plus">13+</button>
-          </div>
+          <p>Please confirm your age so test ads can use the right mode. This is stored only on this device.</p>
+          <label class="age-check" for="age-16plus">
+            <input type="checkbox" id="age-16plus" data-testid="age-16plus" checked />
+            <span>I am 16 or older</span>
+          </label>
+          <button id="age-continue" data-testid="age-continue">Continue</button>
         </div>
       </div>
       <div id="results-modal" class="modal" hidden>
@@ -207,8 +208,9 @@ export class Overlay {
   }
 
   private bind(): void {
-    this.root.querySelectorAll("[data-age]").forEach((btn) => {
-      btn.addEventListener("click", () => this.handlers.onAge((btn as HTMLElement).dataset.age as AgeBracket));
+    this.el("age-continue").addEventListener("click", () => {
+      const checked = (this.el("age-16plus") as HTMLInputElement).checked;
+      this.handlers.onAge(checked ? "16plus" : "under16");
     });
     this.el("btn-sling").addEventListener("click", () => this.handlers.onBuy("slingshot"));
     this.el("btn-plane").addEventListener("click", () => this.handlers.onBuy("plane"));

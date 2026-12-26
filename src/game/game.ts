@@ -335,7 +335,7 @@ export class AeroFlingGame {
         flight: this.flight,
         result: this.result,
       }),
-      skipAge: () => this.setAge("13plus"),
+      skipAge: () => this.setAge("16plus"),
       grantCoins: (n: number) => {
         this.save.coins += n;
         this.persist();

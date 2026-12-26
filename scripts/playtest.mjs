@@ -25,9 +25,10 @@ async function runFlow(browser, viewport, label) {
   const page = await browser.newPage({ viewport, hasTouch: viewport.width < 500 });
   attachConsole(page, errors);
   await page.goto(url, { waitUntil: "networkidle" });
-  await page.waitForSelector("[data-testid=age-13plus]");
+  await page.waitForSelector("[data-testid=age-continue]");
+  if (!(await page.isChecked("[data-testid=age-16plus]"))) throw new Error("age checkbox should be checked by default");
   await page.screenshot({ path: `${outDir}/${label}_age_gate.png` });
-  await page.click("[data-testid=age-13plus]");
+  await page.click("[data-testid=age-continue]");
   await waitPhase(page, "pad");
   await page.screenshot({ path: `${outDir}/${label}_launchpad.png` });
 

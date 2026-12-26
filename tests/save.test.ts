@@ -26,7 +26,7 @@ describe("save and coins", () => {
       slingshotLevel: 3,
       planeParts: 2,
       bestDistance: 188,
-      ageBracket: "under13" as const,
+      ageBracket: "under16" as const,
       muted: true,
     };
     writeSave(save, storage);
@@ -35,7 +35,7 @@ describe("save and coins", () => {
     expect(loaded.slingshotLevel).toBe(3);
     expect(loaded.planeParts).toBe(2);
     expect(loaded.bestDistance).toBe(188);
-    expect(loaded.ageBracket).toBe("under13");
+    expect(loaded.ageBracket).toBe("under16");
     expect(loaded.muted).toBe(true);
   });
 
@@ -54,9 +54,18 @@ describe("save and coins", () => {
     expect(loadSave(storage).coins).toBe(0);
   });
 
-  it("uses non-personalized test ads for under-13 players", () => {
-    expect(adModeForAge("under13")).toBe("non-personalized-test");
-    expect(adModeForAge("13plus")).toBe("standard-test");
+  it("uses non-personalized test ads when the 16+ box was unchecked", () => {
+    expect(adModeForAge("under16")).toBe("non-personalized-test");
+    expect(adModeForAge("16plus")).toBe("standard-test");
+    expect(adModeForAge(null)).toBe("standard-test");
+  });
+
+  it("carries old Under 13 / 13+ answers over to the 16+ checkbox", () => {
+    expect(sanitizeSave({ ageBracket: "under13" }).ageBracket).toBe("under16");
+    expect(sanitizeSave({ ageBracket: "13plus" }).ageBracket).toBe("16plus");
+    expect(sanitizeSave({ ageBracket: "16plus" }).ageBracket).toBe("16plus");
+    expect(sanitizeSave({ ageBracket: "under16" }).ageBracket).toBe("under16");
+    expect(sanitizeSave({ ageBracket: "grownup" }).ageBracket).toBeNull();
   });
 
   it("always awards at least one coin for a completed run", () => {

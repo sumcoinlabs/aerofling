@@ -1,4 +1,4 @@
-export type AgeBracket = "under13" | "13plus";
+export type AgeBracket = "under16" | "16plus";
 
 export type PlanePart = "leftWing" | "rightWing" | "tail" | "engine";
 

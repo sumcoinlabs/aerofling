@@ -35,7 +35,13 @@ export function sanitizeSave(raw: unknown): SaveData {
   if (!raw || typeof raw !== "object") return base;
   const data = raw as Record<string, unknown>;
   const age = data.ageBracket;
-  const ageBracket: AgeBracket | null = age === "under13" || age === "13plus" ? age : null;
+  // Saves written by the old Under 13 / 13+ gate are carried over to the 16+ checkbox.
+  const ageBracket: AgeBracket | null =
+    age === "under16" || age === "under13"
+      ? "under16"
+      : age === "16plus" || age === "13plus"
+        ? "16plus"
+        : null;
   const bestRaw = data.bestByLevel;
   const bestByLevel = Array.isArray(bestRaw)
     ? Array.from({ length: LEVEL_COUNT }, (_, i) => Math.max(0, asNumber(bestRaw[i], 0)))
@@ -91,5 +97,5 @@ export function resetSave(storage: Pick<Storage, "removeItem" | "setItem"> | nul
 }
 
 export function adModeForAge(age: AgeBracket | null): "non-personalized-test" | "standard-test" {
-  return age === "under13" ? "non-personalized-test" : "standard-test";
+  return age === "under16" ? "non-personalized-test" : "standard-test";
 }

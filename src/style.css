@@ -288,3 +288,21 @@ body {
   .hud-card { min-width: 68px; }
   .hint { bottom: calc(118px + var(--safe-bottom)); max-width: 86vw; }
 }
+
+.age-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.age-check input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: #2a9d8f;
+  cursor: pointer;
+}
